@@ -37,3 +37,7 @@ The nutrient functions are general education. They do not come from the menu mod
 ## Visual assets
 
 All artwork and textures were created for this project as SVG or CSS. There are no third-party images, copied charts, or embedded font files.
+
+## Interactive survey chart
+
+“What Does the Research Say?” uses four outcomes from [Lennerz et al., Figure 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC8684475/pdf/#page=6). The published share rating each outcome “better” was 95% for overall health (2,004 answers), 89% for energy (2,001), 85% for mental clarity (2,002), and 69% for sleep (1,998). These are rounded, item-specific percentages. The chart uses the published values directly and does not estimate participant counts from rounded percentages.

@@ -187,3 +187,26 @@ footer p{margin:0}
 .cholesterol-axis{display:grid;grid-template-columns:1fr 1fr 1fr}
 .cholesterol-axis span:nth-child(2){text-align:center}
 .cholesterol-axis span:last-child{text-align:right;white-space:nowrap}
+
+.research-outcomes{background:radial-gradient(ellipse at 80% 15%,#39291d,var(--dark) 72%)}
+.outcome-figure{margin:2rem 0;padding:clamp(1rem,4vw,2.4rem);border:1px solid var(--line);background:#1b130ec9}
+.outcome-layout{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:clamp(1rem,4vw,3rem);align-items:start}
+.outcome-bars{list-style:none;padding:0;margin:0}
+.outcome-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1rem;align-items:center;width:100%;min-height:54px;padding:.5rem 0;background:none;border:0;color:var(--bone);text-align:left}
+.outcome-bar strong{color:var(--gold);font-variant-numeric:tabular-nums}
+.outcome-track{grid-column:1/-1;display:block;height:.65rem;background:#886c4538}
+.outcome-track span{display:block;width:var(--share);height:100%;background:repeating-linear-gradient(110deg,#b97e48 0 4px,#d49a5e 4px 8px)}
+.outcome-bar:hover .outcome-track span,.outcome-bar:focus-visible .outcome-track span,.outcome-bar[aria-pressed=true] .outcome-track span{background:var(--gold)}
+.outcome-axis{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:.3rem;padding-top:.3rem;font-size:.85rem;color:var(--dim)}
+.outcome-axis span:nth-child(2){text-align:center}
+.outcome-axis span:last-child{text-align:right}
+.outcome-reading{min-height:11.5rem;padding:1rem 1.2rem;border-left:2px solid var(--gold);background:#37271b}
+.outcome-reading .eyebrow{margin-bottom:.5rem}
+.outcome-reading-title{font:1.35rem/1.25 var(--serif);color:var(--gold)}
+.outcome-reading-note{margin-bottom:0}
+.outcome-figure figcaption{padding-top:1rem;border-top:1px solid var(--line)}
+.outcome-ready .outcome-note{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px){
+ .outcome-layout{grid-template-columns:1fr}
+ .outcome-reading{min-height:0}
+}

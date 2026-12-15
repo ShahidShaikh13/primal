@@ -109,3 +109,37 @@ quiz.addEventListener('reset', () => {
 quizProgress.hidden = false;
 resetButton.hidden = false;
 updateQuizProgress();
+
+const outcomeChart = document.querySelector('.outcome-figure');
+const outcomeBars = [...outcomeChart.querySelectorAll('.outcome-bar')];
+const outcomeReading = outcomeChart.querySelector('.outcome-reading');
+const outcomeTitle = outcomeReading.querySelector('.outcome-reading-title');
+const outcomeNote = outcomeReading.querySelector('.outcome-reading-note');
+let selectedOutcome = outcomeBars[0];
+
+function showOutcome(bar) {
+  outcomeTitle.textContent = `${bar.querySelector('.outcome-label').textContent} · ${bar.querySelector('strong').textContent} reported better`;
+  outcomeNote.textContent = document.getElementById(bar.getAttribute('aria-describedby')).textContent;
+}
+
+outcomeBars.forEach(bar => {
+  bar.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') showOutcome(bar);
+  });
+  bar.addEventListener('pointerleave', () => {
+    showOutcome(outcomeBars.includes(document.activeElement) ? document.activeElement : selectedOutcome);
+  });
+  bar.addEventListener('focus', () => showOutcome(bar));
+  bar.addEventListener('blur', () => showOutcome(selectedOutcome));
+  bar.addEventListener('click', () => {
+    selectedOutcome.setAttribute('aria-pressed', 'false');
+    selectedOutcome = bar;
+    selectedOutcome.setAttribute('aria-pressed', 'true');
+    showOutcome(bar);
+  });
+});
+
+showOutcome(selectedOutcome);
+outcomeChart.classList.add('outcome-ready');
+outcomeChart.querySelector('.outcome-help').hidden = false;
+outcomeReading.hidden = false;
